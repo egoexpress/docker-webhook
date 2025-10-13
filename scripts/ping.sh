@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 
 # Simple ping script for testing webhook connectivity
 # This script just returns a pong response to verify the webhook is working

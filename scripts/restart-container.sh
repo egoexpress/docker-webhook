@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 
 # Example script to restart a Docker container
 # This script demonstrates how to use Docker commands from within the webhook container

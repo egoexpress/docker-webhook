@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 
 # Example deployment script
 # This script demonstrates a typical deployment workflow
