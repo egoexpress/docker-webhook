@@ -1,0 +1,13 @@
+services:
+  app:
+    image: ghcr.io/egoexpress/webhook:2.8.2
+    ports:
+      - 9000:9000
+    volumes:
+      - /repos/docker-webhook/scripts:/opt/scripts
+      - /repos/docker-webhook/conf:/etc/webhook
+      - /var/run/docker.sock:/var/run/docker.sock
+    command:
+      - "-verbose"
+      - "-hooks=/etc/webhook/hooks.json"
+      - "-hotreload"

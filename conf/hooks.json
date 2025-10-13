@@ -1,0 +1,64 @@
+[
+  {
+    "id": "restart-webhook",
+    "execute-command": "/opt/scripts/restart-container.sh",
+    "command-working-directory": "/opt/scripts",
+    "response-message": "Executing restart script",
+    "trigger-rule": {
+      "match": {
+        "type": "payload-hash-sha1",
+        "secret": "mysecretkey",
+        "parameter": {
+          "source": "header",
+          "name": "X-Hub-Signature"
+        }
+      }
+    }
+  },
+  {
+    "id": "deploy-app",
+    "execute-command": "/opt/scripts/deploy.sh",
+    "command-working-directory": "/opt/scripts",
+    "response-message": "Deploying application",
+    "trigger-rule": {
+      "and": [
+        {
+          "match": {
+            "type": "value",
+            "value": "refs/heads/main",
+            "parameter": {
+              "source": "payload",
+              "name": "ref"
+            }
+          }
+        },
+        {
+          "match": {
+            "type": "payload-hash-sha256",
+            "secret": "deploysecret",
+            "parameter": {
+              "source": "header",
+              "name": "X-Hub-Signature-256"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "simple-ping",
+    "execute-command": "/opt/scripts/ping.sh",
+    "command-working-directory": "/opt/scripts",
+    "response-message": "Pong!",
+    "trigger-rule": {
+      "match": {
+        "type": "value",
+        "value": "ping",
+        "parameter": {
+          "source": "url",
+          "name": "action"
+        }
+      }
+    }
+  }
+]
