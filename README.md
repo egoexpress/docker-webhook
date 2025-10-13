@@ -2,6 +2,30 @@
 
 This repository provides a Docker setup for [webhook](https://github.com/adnanh/webhook), a tool to easily create HTTP endpoints (hooks) that execute commands on your server.
 
+## Repository Structure
+
+```
+docker-webhook/
+├── Dockerfile               # Multi-stage Dockerfile for building webhook
+├── docker-compose.yml       # Docker Compose configuration
+├── conf/
+│   └── hooks.json           # Webhook configuration file
+├── scripts/
+│   ├── restart-container.sh # Example script to restart containers
+│   ├── deploy.sh            # Example deployment script
+│   └── ping.sh              # Simple ping script for testing
+└── README.md                # This file
+```
+
+## Installation
+
+**Important**: This repository should be cloned to `/repos/docker-webhook` to ensure the volume references in [`docker-compose.yml`](docker-compose.yml:7-8) work correctly:
+
+```bash
+git clone <repository-url> /repos/docker-webhook
+cd /repos/docker-webhook
+```
+
 ## Quick Start
 
 1. Start the webhook service:
