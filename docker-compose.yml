@@ -1,6 +1,7 @@
 services:
   app:
     image: ghcr.io/egoexpress/webhook:2.8.2
+    restart: unless-stopped
     ports:
       - 9000:9000
     volumes:
