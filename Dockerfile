@@ -1,4 +1,4 @@
-FROM        golang:1.25-alpine AS build
+FROM        golang:1.27-alpine AS build
 WORKDIR     /go/src/github.com/adnanh/webhook
 ENV         WEBHOOK_VERSION=2.8.2
 RUN         apk add --update -t build-deps curl libc-dev gcc libgcc
